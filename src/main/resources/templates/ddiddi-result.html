@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${ddiddi} + ' 운세 결과'">띠별 운세 결과</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Gowun Batang', serif;
+            background: #f9f8f4; /* Brighter, warmer paper color */
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Center vertically for a better look with scaling */
+            padding: 40px 16px;
+        }
+
+        .omikuji-paper {
+            width: 100%;
+            max-width: 550px;
+            background: #fdfdfa;
+            border: 1px solid #dcdad4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px 25px 30px 25px;
+            text-align: center;
+            position: relative;
+            transform: scale(1.15); /* Scale the whole element up */
+            transform-origin: center;
+        }
+
+        .omikuji-grade {
+            font-size: 28px;
+            font-weight: bold;
+            color: #c83e3e;
+            letter-spacing: 5px; /* Spacing for emphasis */
+            writing-mode: vertical-rl;
+            position: absolute;
+            left: 25px;
+            top: 40px;
+            border-right: 2px solid #333;
+            padding-right: 15px;
+            margin-right: 15px;
+            height: 200px; /* Give it some height */
+        }
+
+        .omikuji-content {
+            padding-left: 75px; /* Space for the vertical grade */
+        }
+
+        .ddiddi-stamp {
+            width: 80px;
+            height: 80px;
+            border: 4px solid #c83e3e; /* Red stamp color */
+            border-radius: 50%;
+            color: #c83e3e;
+            font-size: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px auto;
+            background: #fff;
+        }
+        
+        .ddiddi-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .fortune-summary {
+            font-size: 18px;
+            font-weight: bold;
+            color: #c83e3e;
+            margin-bottom: 20px;
+        }
+
+        .fortune-details {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-line;
+            text-align: justify;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f9f9f5;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ddiddi-years-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .ddiddi-years {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            background: #f5f5f5;
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+        .home-button:hover {
+            background: #fff;
+            border-color: #aaa;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="omikuji-paper">
+    
+    <div class="omikuji-grade" th:text="${omikuji.grade}">대길(大吉)</div>
+
+    <div class="omikuji-content">
+        <div class="ddiddi-stamp" th:text="${emoji}">
+            <!-- 🐭 -->
+        </div>
+
+        <h1 class="ddiddi-title" th:text="${ddiddi}">쥐띠</h1>
+        
+        <p class="fortune-summary" th:text="${omikuji.summary}">
+            요약 운세가 여기에 표시됩니다.
+        </p>
+
+        <p class="fortune-details" th:text="${omikuji.details}">
+            상세 운세 내용이 여기에 표시됩니다. 길게 늘어지는 텍스트...
+        </p>
+
+        <div>
+            <p class="ddiddi-years-title">해당 출생 연도</p>
+            <p class="ddiddi-years" th:text="${ddiddiYears}">1960, 1972, 1984, 1996, 2008, 2020</p>
+        </div>
+        
+        <a href="/" class="home-button">홈으로 돌아가기</a>
+    </div>
+</div>
+
+</body>
+</html>
